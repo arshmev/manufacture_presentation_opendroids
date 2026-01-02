@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SYNCHRONIZED FACTORY</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Oswald:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --void-black: #050505;
+            --off-black: #0a0a0a;
+            --profit-green: #30d158;
+            --alert-red: #dc2626;
+            --corp-blue: #2563eb;
+            --text-gray: #a0a0a0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--void-black);
+            color: #ffffff;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory; /* Slide behavior */
+        }
+
+        /* Slide Container */
+        .slide {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            border-bottom: 2px solid #222;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            color: white;
+            border-left: 5px solid var(--profit-green);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sub-title {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            font-family: 'Share Tech Mono', monospace;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .accent-green { color: var(--profit-green); }
+        .accent-red { color: var(--alert-red); }
+
+        /* --- SLIDE 1: THE LEGACY MODEL (Gritty Grid) --- */
+        .grid-container-legacy {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            height: 100%;
+        }
+
+        .legacy-card {
+            position: relative;
+            border: 1px solid #333;
+            overflow: hidden;
+        }
+
+        .legacy-card.full-width {
+            grid-column: span 2;
+        }
+
+        .legacy-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.1) brightness(0.8);
+            transition: transform 0.5s ease;
+        }
+
+        .legacy-card:hover img {
+            transform: scale(1.02);
+        }
+
+        .overlay-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 15px;
+            border-top: 1px solid var(--alert-red);
+        }
+
+        .overlay-caption h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .overlay-caption p {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin: 0;
+        }
+
+        /* --- SLIDE 2: THE AUTOMATED ECOSYSTEM (Clean/Tesla Style) --- */
+        .slide-2 {
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+        }
+
+        .hero-image-container {
+            height: 45%;
+            width: 100%;
+            position: relative;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+            padding: 10px 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .solution-grid {
+            display: flex;
+            gap: 20px;
+            height: 45%;
+        }
+
+        .solution-card {
+            flex: 1;
+            position: relative;
+            border: 1px solid var(--corp-blue);
+            background: #0a0a0a;
+        }
+
+        .solution-card img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+        }
+
+        .solution-text {
+            padding: 20px;
+            height: 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .metric-big {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .metric-desc {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        /* --- SLIDE 3: CHART (From User Input) --- */
+        .chart-wrapper {
+            position: relative;
+            flex-grow: 1;
+            background: linear-gradient(to bottom, #111, #080808);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.7);
+            height: 60%;
+        }
+
+        .margin-overlay {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(48, 209, 88, 0.8);
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .metric-card {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid var(--profit-green);
+            padding: 20px 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .metric-card h3 {
+            font-size: 2.5rem;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .metric-card p {
+            margin: 5px 0 0 0;
+            color: var(--profit-green);
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .bottom-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+        
+        .stat-box {
+            text-align: left;
+        }
+        
+        .stat-box h4 {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box .val {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide">
+        <div class="sub-title">PAGE 01 // THE LEGACY SYSTEM</div>
+        <h1 class="main-title">THE LEGACY MODEL: <span class="accent-red">FRAGILE. INCONSISTENT. EXPENSIVE.</span></h1>
+        
+        <div class="grid-container-legacy">
+            <div class="legacy-card">
+                <img src="Gemini_Generated_Image_fy2ij9fy2ij9fy2i.png" alt="Worker Back Pain">
+                <div class="overlay-caption">
+                    <h3>THE 'LOST TIME' LIABILITY</h3>
+                    <p>Musculoskeletal injuries cost manufacturers billions annually in workers' comp.</p>
+                </div>
+            </div>
+            
+            <div class="legacy-card">
+                <img src="Gemini_Generated_Image_oejw3eoejw3eoejw.png" alt="Bolt Defect">
+                <div class="overlay-caption">
+                    <h3>THE 'MONDAY MORNING' DEFECT</h3>
+                    <p>Biological variance is the enemy of Six Sigma perfection.</p>
+                </div>
+            </div>
+
+            <div class="legacy-card full-width">
+                <img src="Gemini_Generated_Image_tg57sutg57sutg57.png" alt="Money Shredder">
+                <div class="overlay-caption">
+                    <h3 style="font-size: 2rem; color: var(--alert-red);">LABOR IS UNPREDICTABLE OPEX</h3>
+                    <p>FATIGUE. VARIANCE. RISK. TURNOVER COSTS.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide slide-2">
+        <div class="sub-title">PAGE 02 // THE SOLUTION</div>
+        <h1 class="main-title">PERFECTION AT SCALE. <span class="accent-green">THE UNTIRING WORKFORCE.</span></h1>
+
+        <div class="hero-image-container">
+            <img src="Gemini_Generated_Image_j4hclfj4hclfj4hc.png" alt="Automated Factory">
+            <div class="hero-overlay">Status: 24/7 Uptime</div>
+        </div>
+
+        <div class="solution-grid">
+            <div class="solution-card">
+                <img src="Gemini_Generated_Image_tcwx0tcwx0tcwx0t.png" alt="Heavy Robot">
+                <div class="solution-text">
+                    <div class="metric-big">30-50%</div>
+                    <div class="metric-desc">INCREASE IN PRODUCTION OUTPUT<br>No breaks. No shift changes.</div>
+                </div>
+            </div>
+
+            <div class="solution-card">
+                <img src="Gemini_Generated_Image_ufhuwrufhuwrufhu.png" alt="Precision Cobot">
+                <div class="solution-text">
+                    <div class="metric-big">90%</div>
+                    <div class="metric-desc">REDUCTION IN DEFECT RATES<br>Consistency is engineered, not hired.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="sub-title">PAGE 03 // THE SCOREBOARD</div>
+        <h1 class="main-title">THE NEW ECONOMICS: <span class="accent-green">OWNERSHIP VS. RENTING EFFORT</span></h1>
+
+        <div class="chart-wrapper">
+            <div class="margin-overlay">Pure Margin Expansion ↗</div>
+            <canvas id="costProjectionChart"></canvas>
+            
+            <div class="metric-card">
+                <h3>20-40%</h3>
+                <p>Lower Total Cost of Production</p>
+            </div>
+        </div>
+
+        <div class="bottom-stats">
+            <div class="stat-box">
+                <h4>SCALABILITY</h4>
+                <div class="val">INSTANT <span style="font-size: 1rem; color:#888;">(JUST ADD POWER)</span></div>
+            </div>
+            <div class="stat-box">
+                <h4>ROI TIMELINE</h4>
+                <div class="val accent-green">12-24 MONTHS</div>
+            </div>
+            <div class="stat-box">
+                <h4>STRATEGIC MOAT</h4>
+                <div class="val">UNMATCHABLE COST STRUCTURE</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('costProjectionChart').getContext('2d');
+        
+        // Gradient for Human Labor (Red)
+        let gradientRed = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientRed.addColorStop(0, 'rgba(220, 38, 38, 0.5)');
+        gradientRed.addColorStop(1, 'rgba(220, 38, 38, 0.0)');
+
+        // Gradient for Robot (Blue)
+        let gradientBlue = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientBlue.addColorStop(0, 'rgba(37, 99, 235, 0.5)');
+        gradientBlue.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+
+        const costChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+                datasets: [
+                    {
+                        label: 'Human Labor (Wage Inflation + Risk)',
+                        data: [100, 115, 132, 152, 175],
+                        borderColor: '#dc2626', // Red
+                        backgroundColor: gradientRed,
+                        borderWidth: 4,
+                        pointBackgroundColor: '#dc2626',
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        tension: 0.3,
+                        fill: true 
+                    },
+                    {
+                        label: 'Robotic Fleet (Fixed CapEx + Maint)',
+                        data: [120, 90, 85, 85, 85],
+                        borderColor: '#2563eb', // Blue
+                        backgroundColor: gradientBlue,
+                        borderWidth: 4,
+                        pointBackgroundColor: '#2563eb',
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        tension: 0.1,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { 
+                        display: true,
+                        position: 'top',
+                        align: 'start',
+                        labels: {
+                            color: '#ffffff',
+                            font: { family: 'Inter', size: 12 }
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(20, 20, 20, 0.95)',
+                        titleColor: '#ffffff',
+                        bodyColor: '#e5e7eb',
+                        borderColor: '#333',
+                        borderWidth: 1,
+                        padding: 15,
+                        titleFont: { family: 'Inter', size: 14, weight: 'bold' },
+                        bodyFont: { family: 'Inter', size: 12 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: { 
+                            color: 'rgba(255, 255, 255, 0.05)',
+                            borderDash: [5, 5] 
+                        },
+                        title: { 
+                            display: true, 
+                            text: 'CUMULATIVE COST INDEX (Millions) ⬆',
+                            color: '#888',
+                            font: { family: 'Inter', size: 12, weight: '600' } 
+                        },
+                        ticks: { 
+                            color: '#a0a0a0',
+                            font: { family: 'Share Tech Mono', size: 12 } 
+                        }
+                    },
+                    x: {
+                        grid: { display: false },
+                        title: { 
+                            display: true, 
+                            text: 'PROJECTED TIMELINE →',
+                            color: '#888',
+                            font: { family: 'Inter', size: 12, weight: '600' }
+                        },
+                        ticks: { 
+                            color: '#ffffff',
+                            font: { family: 'Oswald', size: 14 } 
+                        }
+                    }
+                },
+                interaction: { mode: 'nearest', axis: 'x', intersect: false },
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+    </script>
+</body>
+</html>
